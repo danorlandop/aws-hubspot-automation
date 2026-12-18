@@ -1,0 +1,19 @@
+# local config and secrets
+config.yaml
+*.local.yaml
+.env
+.env.*
+!.env.example
+
+# run output (contains customer data)
+output/
+*.csv
+payloads/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/

@@ -1,0 +1,5 @@
+boto3>=1.38
+requests>=2.31
+PyYAML>=6.0
+pycountry>=23.12
+pytest>=8.0

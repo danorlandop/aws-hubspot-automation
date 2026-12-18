@@ -1,0 +1,72 @@
+# Copy to config.yaml (git-ignored) and fill in your own values.
+# Secrets never go here: set HUBSPOT_TOKEN, AWS credentials and
+# ANTHROPIC_API_KEY as environment variables (see .env.example).
+
+run_mode: SHADOW          # SHADOW (read-only) | REVIEW (ACE drafts) | LIVE
+catalog: AWS              # AWS | Sandbox
+aws_region: us-east-1
+solution_id: null         # your ACE solution ID, e.g. S-0000000
+
+# --- which deals ------------------------------------------------------------
+sales_pipeline_ids: ["default"]
+include_partner_deals: false
+partner_source_values: ["Partnerships"]   # values of the deal source property
+excluded_deal_types: ["expansion"]
+
+# --- stages -------------------------------------------------------------------
+stage_map_name: conservative   # conservative | proposed
+# Map your HubSpot internal stage IDs to the keys the stage maps use
+# (sqo, poc, proposal, negotiation, closedwon, closedlost).
+hubspot_stage_aliases:
+  "1111111": sqo
+  "2222222": poc
+  "3333333": proposal
+  "4444444": negotiation
+  closedwon: closedwon
+  closedlost: closedlost
+# Override or add a map:
+# stage_maps:
+#   proposed: {sqo: Qualified, poc: Technical Validation, proposal: Business Validation,
+#              negotiation: Committed, closedwon: Launched, closedlost: Closed Lost}
+
+# --- decisions ----------------------------------------------------------------
+hold_threshold: 15000     # generic business problem at/above this amount -> HOLD
+cosell_cutoff: 0          # below this amount -> "For Visibility Only"; 0 = always Co-Sell
+default_owner_email: owner@example.com
+
+# --- record defaults ----------------------------------------------------------
+default_currency: USD
+contract_months: 12
+customer_use_case: "Security & Compliance"
+delivery_models: ["SaaS or PaaS"]
+primary_needs_from_aws: ["Co-Sell - Deal Support"]
+marketing_channels: ["Email", "Live Event", "Search"]
+placeholder_postal_codes: ["99999", "00000", "110001", "560001", "20001"]
+industry_fallback: "Software and Internet"
+# industry_map: {"Fintech": "Financial Services"}
+# country_map: {"USA": "US"}
+
+# Optional: your own wording for template business problems.
+# business_problem_templates:
+#   B: "{company} needs {frameworks} compliance ..."
+#   C: "{company} needs to demonstrate security and compliance ..."
+
+# --- HubSpot property names ---------------------------------------------------
+hubspot:
+  deal_source: deal_source
+  sync_flag: null                  # boolean property marking deals to push
+  marketing_originated: null       # boolean property; true -> Marketing Activity
+  owner_email_override: null       # property holding the AE email, if not the deal owner
+  # write-back properties (LIVE only); create them in HubSpot first
+  ace_id: null
+  ace_review_status: null
+  ace_stage: null
+  ace_aws_rep: null
+  ace_last_sync: null
+
+# --- business problem writer --------------------------------------------------
+llm:
+  enabled: false                   # true + ANTHROPIC_API_KEY -> notes summarised by Claude
+  model: claude-sonnet-5-5
+
+output_dir: output
